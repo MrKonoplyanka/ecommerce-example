@@ -2,13 +2,18 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChang
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+
+import { apiErrorInterceptor } from './core/infrastructure/http/api-error-interceptor';
+import { UsuarioRepository } from './auth/domain/repositories/usuario.repository';
+import { AuthService } from './auth/infrastructure/services/auth-service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient()
+    provideHttpClient(withInterceptors([apiErrorInterceptor])),
+    { provide: UsuarioRepository, useExisting: AuthService },
   ]
 };

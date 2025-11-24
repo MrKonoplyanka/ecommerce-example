@@ -1,0 +1,54 @@
+/* Contenedor que centra el grid en la pantalla */
+.actions-wrapper {
+  min-height: calc(100vh - 80px); /* ajusta si tienes header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Grid de tarjetas */
+.actions-grid {
+  width: 100%; /* 👉 que ocupe todo el ancho disponible */
+  max-width: 1200px; /* ancho máximo para que no se haga infinito */
+  margin: 0 auto;
+
+  display: grid;
+  gap: 1.5rem;
+  justify-content: center;
+
+  /* ahora sí se crean varias columnas */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Tarjeta */
+.action-card {
+  display: block;
+  width: 100%;
+  background-color: var(--bg-elevated, #0f172a);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-color, #1f2937);
+  text-decoration: none;
+  color: var(--text-color, #e5e7eb);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  cursor: pointer;
+}
+
+.action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+  border-color: var(--accent-color, #22c55e);
+}
+
+.action-card h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.action-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted, #9ca3af);
+}

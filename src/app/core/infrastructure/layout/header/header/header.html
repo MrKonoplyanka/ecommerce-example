@@ -1,0 +1,52 @@
+<header class="app-header">
+  <div class="app-header__inner">
+    <!-- Marca / logo -->
+    <div class="app-header__brand">
+      <div class="app-header__logo">
+        <span>⚙️</span>
+      </div>
+      <div class="app-header__brand-text">
+        <span class="app-header__title">Mi aplicación</span>
+        <span class="app-header__subtitle">Panel de administración</span>
+      </div>
+    </div>
+
+    <!-- Navegación principal -->
+    <nav class="app-header__nav">
+      <a routerLink="/home" routerLinkActive="app-header__link--active" class="app-header__link">
+        Inicio
+      </a>
+
+      <a routerLink="/otra-ruta" routerLinkActive="app-header__link--active" class="app-header__link">
+        Otra sección
+      </a>
+    </nav>
+
+    <!-- Zona de usuario -->
+    <div class="app-header__user">
+      @if (currentUser(); as user) {
+      <!-- Usuario logueado -->
+      <div class="app-header__user-info">
+        <span class="app-header__avatar">
+          {{ user.usuario?.[0] | uppercase }}
+        </span>
+        <div class="app-header__user-text">
+          <span class="app-header__user-name">
+            {{ user.usuario }}
+          </span>
+          <span class="app-header__user-label">Conectado</span>
+        </div>
+      </div>
+
+      <button type="button" class="app-header__button app-header__button--secondary" (click)="logout()">
+        Cerrar sesión
+      </button>
+      } @else {
+      <!-- Visitante (no logueado) -->
+      <a routerLink="/login" class="app-header__button app-header__button--primary">
+        Iniciar sesión
+      </a>
+      }
+    </div>
+  </div>
+</header>

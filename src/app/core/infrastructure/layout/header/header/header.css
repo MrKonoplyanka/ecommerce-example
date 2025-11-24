@@ -1,0 +1,199 @@
+/* Header general */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(
+    to right,
+    var(--bg-elevated, #020617),
+    var(--bg-color, #020617)
+  );
+  border-bottom: 1px solid var(--border-color, #1f2937);
+  backdrop-filter: blur(10px);
+}
+
+/* Contenedor interno */
+.app-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Marca / logo */
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0; /* para truncar texto en pantallas muy pequeñas */
+}
+
+.app-header__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--accent-color, #22c55e);
+  font-size: 1.2rem;
+}
+
+.app-header__brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header__title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.app-header__subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted, #9ca3af);
+}
+
+/* Navegación */
+.app-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.app-header__link {
+  font-size: 0.9rem;
+  color: var(--text-muted, #9ca3af);
+  text-decoration: none;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.app-header__link:hover {
+  background-color: rgba(148, 163, 184, 0.2);
+  color: var(--text-color, #e5e7eb);
+}
+
+.app-header__link--active {
+  background-color: rgba(34, 197, 94, 0.12);
+  color: var(--accent-color, #22c55e);
+}
+
+/* Zona de usuario */
+.app-header__user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-header__user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-header__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(148, 163, 184, 0.2);
+  color: var(--text-color, #e5e7eb);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.app-header__user-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header__user-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.app-header__user-label {
+  font-size: 0.75rem;
+  color: var(--text-muted, #9ca3af);
+}
+
+/* Botones */
+.app-header__button {
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.app-header__button--primary {
+  background-color: var(--accent-color, #22c55e);
+  color: #020617;
+  border-color: transparent;
+}
+
+.app-header__button--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(34, 197, 94, 0.35);
+}
+
+.app-header__button--secondary {
+  background-color: transparent;
+  color: var(--text-muted, #9ca3af);
+  border-color: var(--border-color, #1f2937);
+}
+
+.app-header__button--secondary:hover {
+  background-color: rgba(148, 163, 184, 0.12);
+  color: var(--text-color, #e5e7eb);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app-header__inner {
+    padding-inline: 1rem;
+    gap: 0.75rem;
+  }
+
+  .app-header__nav {
+    display: none; /* simplificamos: ocultar nav en móvil para empezar */
+  }
+
+  .app-header__brand-text {
+    display: none; /* puedes quitar esto si quieres ver el título también en móvil */
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header__inner {
+    padding-inline: 0.75rem;
+  }
+
+  .app-header__user-text {
+    display: none; /* dejamos solo el avatar + botón en pantallas muy pequeñas */
+  }
+}

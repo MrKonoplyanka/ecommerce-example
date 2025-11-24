@@ -1,0 +1,27 @@
+<div class="login-page">
+  <div class="login-card">
+    <h1 class="login-title">Registro</h1>
+    <p class="login-subtitle">Añade tus datos para registrarte</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="login-form">
+      @if(errorMessage){
+      <p class="error-message">
+        {{ errorMessage }}
+      </p>
+      }
+      <label class="field">
+        <span>Usuario</span>
+        <input type="text" formControlName="usuario" />
+      </label>
+
+      <label class="field">
+        <span>Contraseña</span>
+        <input type="password" formControlName="contrasena" />
+      </label>
+
+      <button type="submit" [disabled]="registerForm.invalid">
+        Entrar
+      </button>
+    </form>
+  </div>
+</div>
