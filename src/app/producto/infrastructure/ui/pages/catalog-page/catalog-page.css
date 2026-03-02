@@ -1,0 +1,23 @@
+.page {
+    margin: 3em auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+    gap: 1.5em;
+}
+
+.results-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: stretch;
+}
+
+.pager {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}

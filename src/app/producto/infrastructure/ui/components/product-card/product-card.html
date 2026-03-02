@@ -1,0 +1,21 @@
+<div class="product-card">
+
+    @if (product().imageUrl) {
+    <div class="image-container">
+        <img [src]="product().imageUrl" [alt]="product().nombre" class="product-image" />
+    </div>
+    }
+
+    <div class="product-content">
+        <h3 class="nombre">{{ product().nombre | uppercase}}</h3>
+        
+        <p class="price">
+            {{ product().precio.value | currency: 'EUR'}}
+        </p>
+
+        <button type="button" class="btn-primary">
+            Añadir al carrito
+        </button>
+    </div>
+
+</div>

@@ -1,0 +1,34 @@
+<div class="page">
+    @if (loading()) {
+    <p>Cargando...</p>
+    }
+
+    @if (error(); as e) {
+    <p>{{ e }}</p>
+    }
+
+    @if (!loading() && !error()) {
+
+    @if (hasProducts()) {
+
+    <div class="results-grid">
+        @for (p of pagedProducts(); track p.id) {
+        <app-product-card [product]="p" />
+        }
+    </div>
+
+    <div class="pager">
+        <button (click)="prev()" [disabled]="page() === 1">Anterior</button>
+
+        <span>Página {{ page() }} / {{ totalPages() }}</span>
+
+        <button (click)="next()" [disabled]="page() === totalPages()">Siguiente</button>
+    </div>
+
+    } @else {
+    <p>No hay productos disponibles.</p>
+    }
+
+    }
+
+</div>

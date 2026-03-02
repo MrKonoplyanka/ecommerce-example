@@ -6,7 +6,7 @@ import { AuthState } from '../services/auth-state';
 export const authGuard: CanMatchFn = () => {
   const authState = inject(AuthState);
   const router = inject(Router);
-
+  
   if (authState.isAuthenticated) {
     console.log('ISAUTHENTICTED');
     return true;

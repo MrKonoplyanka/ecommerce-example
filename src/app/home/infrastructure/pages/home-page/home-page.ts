@@ -13,10 +13,10 @@ export class HomePage {
  router = inject(Router);
 
   navigateToListProducts() {
-    alert('list products');
+    this.router.navigate(['/catalog']);
   }
   navigateToMyOrders() {
-    alert('list orders');
+    this.router.navigate(['/catalog']);
   }
   navigateToLogin() {
     this.router.navigate(['/login']);

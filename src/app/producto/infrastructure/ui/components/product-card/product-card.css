@@ -1,0 +1,55 @@
+.product-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+}
+
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 5px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: white;
+}
+
+.product-image {
+    width: 80%;
+    height: 80%;
+    object-fit: cover;
+    display: block;
+}
+
+.product-content {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+}
+
+.description {
+    color: black;
+    text-align: center;
+    flex: 1;
+}
+
+.nombre {
+    color: black;
+    font-weight: bold;
+    text-align: center;
+}
+
+.price {
+    text-align: center;
+    color: black;
+}
+
+button {
+    margin-top: auto;
+}
