@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, input, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, input, Input, output, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Product } from '../../../../domain/models/product';
 
@@ -13,5 +13,8 @@ import { Product } from '../../../../domain/models/product';
 export class ProductCardComponent {
 
   product = input.required<Product>();
+  addToCart = output<Product>();
+
+  add() { this.addToCart.emit(this.product()); }
 
 }

@@ -1,0 +1,63 @@
+@if (open() && checkout()) {
+<div class="drawer-backdrop" (click)="onBackdropClick()"></div>
+}
+@else if (open()) {
+<aside class="drawer" role="dialog" aria-label="Carrito">
+    <header class="drawer-header">
+        <div class="title">
+            <span class="icon">🛒</span>
+            <span>Tu Carrito</span>
+            @if (cart.count() > 0) { <span class="pill">{{ cart.count() }}</span> }
+        </div>
+
+        <button class="close-btn" type="button" (click)="close.emit()">✕</button>
+    </header>
+
+    <section class="drawer-body">
+        @if (cart.items().length === 0) {
+        <p class="empty">Tu carrito está vacío.</p>
+        } @else {
+        @for (it of cart.items(); track it.product.id) {
+        <div class="item">
+            <img class="thumb" [src]="it.product.imageUrl" [alt]="it.product.nombre">
+
+            <div class="info">
+                <div class="name">{{ it.product.nombre }}</div>
+                <div class="price">{{ it.product.precio.value | currency:'EUR':'symbol':'1.2-2' }}</div>
+
+                <div class="qty">
+                    <button type="button" (click)="cart.dec(it.product.id)">−</button>
+                    <span>{{ it.qty }}</span>
+                    <button type="button" (click)="cart.inc(it.product.id)">+</button>
+                </div>
+            </div>
+
+            <button class="trash" type="button" (click)="cart.remove(it.product.id)" aria-label="Eliminar">
+                🗑️
+            </button>
+        </div>
+        }
+        }
+    </section>
+
+    <footer class="drawer-footer">
+        <div class="row">
+            <span>Subtotal</span>
+            <span>{{ cart.total() | currency:'EUR' }}</span>
+        </div>
+        <div class="row muted">
+
+            <span>{{ cart.total() | currency:'EUR' }}</span>
+        </div>
+
+        <div class="row total">
+            <span>Total</span>
+            <span>{{ cart.total() | currency:'EUR' }}</span>
+        </div>
+
+        <button class="checkout" type="button" [disabled]="this.cart.items().length === 0"
+            (click)="goToCheckout()">Finalizar Compra →</button>
+        <button class="continue" type="button" (click)="goToCatalog()">Continuar Comprando</button>
+    </footer>
+</aside>
+}

@@ -1,0 +1,104 @@
+<div class="confirm-page">
+    <div class="glow"></div>
+
+    <main class="confirm-container">
+        <div class="check-badge" aria-hidden="true">
+            <div class="check-inner">✓</div>
+        </div>
+
+        <h1 class="title">¡Gracias por tu compra, {{vm()?.shippingFullName}} !</h1>
+
+        <p class="subtitle">
+            Tu pedido <span class="order-id">#{{ vm()?.id }}</span> ha sido procesado correctamente.
+            Hemos enviado un correo con todos los detalles.
+        </p>
+
+        <section class="card">
+
+            <div class="card-header">
+                <div class="header-left">
+                    <span class="header-icon">🧾</span>
+                    <span class="header-title">Resumen del Pedido</span>
+                </div>
+
+                <div class="header-right">
+                    <span class="header-order">ID: {{ vm()?.id }}</span>
+                    <span class="status">CONFIRMADO</span>
+                </div>
+            </div>
+
+            <div class="card-body">
+
+                <div class="items">
+                    @for (it of vm()?.items; track it.productId) {
+                    <div class="item">
+                        <!-- <img class="item-img"
+                            [src]="it.imageUrl || 'https://picsum.photos/seed/' + it.productId + '/120/120'"
+                            [alt]="it.productName" /> -->
+
+                        <div class="item-info">
+                            <div class="item-name">{{ it.productName }}</div>
+                            <!-- <div class="item-sub">{{ it.description }}</div> -->
+                        </div>
+
+                        <div class="item-meta">
+                            <div class="item-qty">x{{ it.quantity }}</div>
+                            <div class="item-price">{{ it.unitPrice | currency:'EUR':'symbol':'1.2-2' }}</div>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <aside class="summary">
+                    <!-- <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>{{ subtotal() | currency:'EUR':'symbol':'1.2-2' }}</span>
+                    </div> -->
+
+                    <!-- <div class="summary-row">
+                        <span>Envío</span>
+                        <span class="free">{{ shippingCost() === 0 ? 'Gratis' : (shippingCost() |
+                            currency:'EUR':'symbol':'1.2-2') }}</span>
+                    </div> -->
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span class="total-amount">{{ total() | currency:'EUR':'symbol':'1.2-2' }}</span>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="mini">
+                        <div class="mini-block">
+                            <div class="mini-title">Dirección de envío</div>
+                            <div class="mini-text">
+                                {{ vm()?.shippingFullName }}<br />
+                                {{ vm()?.shippingAddress }}<br />
+                                {{ vm()?.shippingPostalCode }} · {{ vm()?.shippingCity }}
+                            </div>
+                        </div>
+
+                        <!-- <div class="mini-block">
+                            <div class="mini-title">Entrega estimada</div>
+                            <div class="mini-text">
+                                {{ vm().estimatedDelivery.from | date:'EEEE, d MMM' }} -
+                                {{ vm().estimatedDelivery.to | date:'EEEE, d MMM' }}<br />
+                                {{ vm().estimatedDelivery.carrier }}
+                            </div>
+                        </div> -->
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+        <div class="actions">
+            <button class="btn secondary" type="button" (click)="continueShopping()">
+                🛒 Seguir comprando
+            </button>
+        </div>
+
+    </main>
+</div>

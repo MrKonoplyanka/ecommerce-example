@@ -1,0 +1,52 @@
+<div class="page">
+    <div class="hero">
+        <div>
+            <h1>Order History</h1>
+            <p>Manage and track your recent purchases.</p>
+        </div>
+
+        <!-- Si quieres pills sin estados, deja solo "All" o quítalo -->
+        <div class="pills">
+            <button class="pill" [class.active]="filter() === 'all'" (click)="filter.set('all')">All</button>
+        </div>
+    </div>
+    @if(filteredOrders().length === 0) {
+    <div class="empty-state">
+        <p>No orders found.</p>
+    </div>
+    } @else {
+    <section class="list">
+        @for (o of filteredOrders(); track o.id) {
+        <article class="order-card">
+            <div class="row">
+                <div class="meta">
+                    <div class="meta-col">
+                        <div class="label">ORDER ID</div>
+                        <div class="value">#{{ o.id }}</div>
+                    </div>
+
+                    <div class="meta-col">
+                        <div class="label">TOTAL AMOUNT</div>
+                        <div class="value money">{{ o.total | currency:'EUR':'symbol':'1.2-2' }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="items-label">Items in this order:</div>
+
+            <div class="thumbs">
+                @for (it of o.items; track it.productId) {
+                <div class="thumb" [title]="it.productName">
+                    <img [src]="it.imageUrl || 'https://picsum.photos/seed/' + it.productId + '/120/120'"
+                        [alt]="it.productName">
+                    @if (it.quantity > 1) {
+                    <span class="qty">x{{ it.quantity }}</span>
+                    }
+                </div>
+                }
+            </div>
+        </article>
+        }
+    </section>
+    }
+</div>

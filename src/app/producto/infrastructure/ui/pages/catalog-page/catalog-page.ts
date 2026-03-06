@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { catchError, finalize, map, Observable, of, tap } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ProductCardComponent } from '../../components/product-card/product-card';
+import { CartStore } from '../../services/cart.store';
 
 @Component({
   selector: 'app-catalog-page',
@@ -16,7 +17,7 @@ export class CatalogPage {
 
   private productRepo = inject(ProductoRepository);
   private router = inject(Router);
-
+  cart = inject(CartStore);
   loading = signal(true);
   error = signal<string | null>(null);
   private productsSource$ = this.productRepo.getAllProducts().pipe(

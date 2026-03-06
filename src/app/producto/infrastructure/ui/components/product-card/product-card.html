@@ -8,12 +8,12 @@
 
     <div class="product-content">
         <h3 class="nombre">{{ product().nombre | uppercase}}</h3>
-        
+
         <p class="price">
             {{ product().precio.value | currency: 'EUR'}}
         </p>
 
-        <button type="button" class="btn-primary">
+        <button type="button" class="btn-primary" (click)="add()">
             Añadir al carrito
         </button>
     </div>

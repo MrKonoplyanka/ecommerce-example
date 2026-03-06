@@ -41,6 +41,17 @@
       <button type="button" class="app-header__button app-header__button--secondary" (click)="logout()">
         Cerrar sesión
       </button>
+      <button class="cart-btn" type="button" (click)="openCart()" aria-label="Abrir carrito">
+        <!-- Icono carrito (SVG inline) -->
+        <svg class="cart-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2ZM6.2 6h14.3l-1.3 7.2c-.2 1-1.1 1.8-2.1 1.8H8.1c-1 0-1.9-.7-2.1-1.7L4.4 3H2V1h3.7l.5 2.5ZM8 14h9.1c.1 0 .2-.1.2-.2L18.1 8H6.6l1 5.6c0 .2.2.4.4.4Z" />
+        </svg>
+
+        @if (cart.count() > 0) {
+        <span class="cart-badge">{{ cart.count() }}</span>
+        }
+      </button>
       } @else {
       <!-- Visitante (no logueado) -->
       <a routerLink="/login" class="app-header__button app-header__button--primary">
@@ -50,3 +61,5 @@
     </div>
   </div>
 </header>
+<app-cart-drawer [open]="cartOpen()" (close)="closeCart()">
+</app-cart-drawer>

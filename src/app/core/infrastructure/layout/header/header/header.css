@@ -3,11 +3,9 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: linear-gradient(
-    to right,
-    var(--bg-elevated, #020617),
-    var(--bg-color, #020617)
-  );
+  background: linear-gradient(to right,
+      var(--bg-elevated, #020617),
+      var(--bg-color, #020617));
   border-bottom: 1px solid var(--border-color, #1f2937);
   backdrop-filter: blur(10px);
 }
@@ -29,7 +27,8 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-width: 0; /* para truncar texto en pantallas muy pequeñas */
+  min-width: 0;
+  /* para truncar texto en pantallas muy pequeñas */
 }
 
 .app-header__logo {
@@ -172,6 +171,34 @@
   color: var(--text-color, #e5e7eb);
 }
 
+.cart-btn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: white;
+}
+
+.cart-icon {
+  fill: currentColor;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: #22c55e;
+  color: white;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .app-header__inner {
@@ -180,11 +207,13 @@
   }
 
   .app-header__nav {
-    display: none; /* simplificamos: ocultar nav en móvil para empezar */
+    display: none;
+    /* simplificamos: ocultar nav en móvil para empezar */
   }
 
   .app-header__brand-text {
-    display: none; /* puedes quitar esto si quieres ver el título también en móvil */
+    display: none;
+    /* puedes quitar esto si quieres ver el título también en móvil */
   }
 }
 
@@ -194,6 +223,7 @@
   }
 
   .app-header__user-text {
-    display: none; /* dejamos solo el avatar + botón en pantallas muy pequeñas */
+    display: none;
+    /* dejamos solo el avatar + botón en pantallas muy pequeñas */
   }
 }

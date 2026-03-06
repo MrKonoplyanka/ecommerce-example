@@ -27,6 +27,21 @@ export const routes: Routes = [
       .then(m => m.CatalogPage),
   },
   {
+    path: 'checkout',
+    canMatch: [authGuard],
+    loadComponent: () => import('./shipping-payment/infrastructure/ui/pages/checkout/checkout-page/checkout-page').then(m => m.CheckoutPage)
+  },
+  {
+    path: 'order-confirmation/:orderId',
+    canMatch: [authGuard],
+    loadComponent: () => import('./shipping-payment/infrastructure/ui/pages/confirmation-page/confirmation-page').then(m => m.ConfirmationPage)
+  },
+  {
+    path: 'order-history/:usuarioId',
+    canMatch: [authGuard],
+    loadComponent: () => import('./show-orders/infrastructure/ui/pages/order-history-page/order-history-page').then(m => m.OrderHistoryPage)
+  },
+  {
     path: '**',
     redirectTo: 'home',
   },
